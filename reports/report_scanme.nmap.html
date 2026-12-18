@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dark_Hunter-APT Report — scanme.nmap.org</title>
+<style>
+ :root { --fg:#1a1a2e; --muted:#555; --line:#e0e0e0; --bg:#fff; }
+ * { box-sizing:border-box; }
+ body { font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+        color:var(--fg); margin:0; background:#f4f5f7; }
+ .wrap { max-width:960px; margin:0 auto; background:var(--bg); padding:40px;
+         box-shadow:0 0 20px rgba(0,0,0,.06); }
+ header { border-bottom:3px solid #1a1a2e; padding-bottom:16px; margin-bottom:24px; }
+ h1 { margin:0; font-size:26px; letter-spacing:.5px; }
+ h1 small { color:var(--muted); font-weight:normal; font-size:14px; }
+ .kv { color:var(--muted); font-size:14px; line-height:1.7; margin-top:8px; }
+ .warn { background:#fff3cd; border:1px solid #ffe08a; padding:10px 14px; border-radius:6px;
+          font-size:13px; margin:18px 0; }
+ .cards { display:flex; gap:12px; flex-wrap:wrap; margin:18px 0; }
+ .card { flex:1; min-width:120px; background:#fafafa; border:1px solid var(--line);
+          border-radius:8px; padding:16px; text-align:center; }
+ .card .num { font-size:30px; font-weight:700; }
+ .card .lbl { color:var(--muted); font-size:13px; text-transform:uppercase; }
+ h2 { margin-top:34px; border-bottom:1px solid var(--line); padding-bottom:6px; }
+ .badge { color:#fff; padding:2px 8px; border-radius:4px; font-size:12px; vertical-align:middle; }
+ .finding { border:1px solid var(--line); border-radius:8px; padding:18px; margin:16px 0; }
+ .finding h3 { margin:0 0 10px; font-size:17px; }
+ table.meta { width:100%; border-collapse:collapse; font-size:13px; margin-bottom:10px; }
+ table.meta th { text-align:left; color:var(--muted); width:90px; padding:3px 6px; }
+ table.meta td { padding:3px 6px; }
+ pre.evidence { background:#1a1a2e; color:#d6e7ff; padding:12px; border-radius:6px;
+                 overflow:auto; font-size:12px; max-height:320px; }
+ .refs a { font-size:12px; color:#2b4a8b; display:inline-block; margin-right:8px; }
+ .raw code { font-size:11px; color:var(--muted); }
+ footer { margin-top:30px; color:var(--muted); font-size:12px; text-align:center; }
+ code { background:#f0f0f3; padding:1px 4px; border-radius:3px; }
+</style></head><body><div class="wrap">
+ <header>
+   <h1>Dark_Hunter-APT <small>v1.0.0 · Penetration Test Report</small></h1>
+   <div class="kv">
+     <b>Engagement:</b> N/A &nbsp;|&nbsp;
+     <b>Target:</b> <code>scanme.nmap.org</code><br>
+     <b>Operator:</b> admin &nbsp;|&nbsp;
+     <b>Authorization:</b> N/A<br>
+     <b>Run ID:</b> 1d224f57f422 &nbsp;|&nbsp;
+     <b>Generated (UTC):</b> 2026-10-17T18:47:27.472591+00:00
+   </div>
+ </header>
+ <div class="warn">⚠️ Performed under the operator's authorization, non-destructive mode unless
+   explicitly noted. Target: <code>scanme.nmap.org</code>.</div>
+
+ <h2>Executive Summary</h2>
+ <div class="cards"><div class="card" style="border-top:4px solid #7b1fa2"><div class="num">0</div><div class="lbl">Critical</div></div><div class="card" style="border-top:4px solid #c62828"><div class="num">3</div><div class="lbl">High</div></div><div class="card" style="border-top:4px solid #ef6c00"><div class="num">2</div><div class="lbl">Medium</div></div><div class="card" style="border-top:4px solid #f9a825"><div class="num">7</div><div class="lbl">Low</div></div><div class="card" style="border-top:4px solid #2e7d32"><div class="num">13</div><div class="lbl">Info</div></div>
+   <div class="card" style="border-top:4px solid #1a1a2e">
+     <div class="num">25</div><div class="lbl">Total</div></div>
+ </div>
+
+ <h2>Target &amp; Authorization</h2>
+ <ul>
+   <li><b>Target:</b> <code>scanme.nmap.org</code></li>
+   <li><b>Authorization reference:</b> N/A</li>
+ </ul>
+
+ <h2>Methodology / Phases Executed</h2>
+ <ol><li>Network discovery &amp; service enumeration (Nmap)</li><li>Vulnerability assessment (Searchsploit correlation / OpenVAS)</li><li>Web server/application scanning (WhatWeb, Nikto, OWASP ZAP)</li><li>Web content discovery / fuzzing (Wfuzz)</li><li>Controlled exploitation (Metasploit: map/verify)</li><li>Post-exploitation impact analysis</li></ol>
+
+ <h2>Findings (25)</h2>
+ 
+            <div class="finding">
+              <h3>1. <span class="badge" style="background:#c62828">HIGH</span> Public exploits may match &#x27;OpenSSH 6.6.1&#x27; on 45.33.32.156</h3>
+              <table class="meta">
+                <tr><th>Target</th><td><code>45.33.32.156</code></td>
+                    <th>Source</th><td>searchsploit</td></tr>
+                <tr><th>Risk score</th><td>100.0/100</td>
+                    <th>CVSS</th><td>None</td></tr>
+                <tr><th>CVE</th><td colspan=3>CVE-2016-10009, CVE-2016-10010, CVE-2018-15473</td></tr>
+              </table>
+              <p><strong>Description.</strong> 5 Exploit-DB entries matched the detected service banner &#x27;OpenSSH 6.6.1&#x27;. Presence of a public exploit indicates elevated, verifiable risk.</p>
+              <pre class="evidence">- OpenSSH 2.3 &lt; 7.7 - Username Enumeration (PoC)  [EDB-45210]
+- OpenSSH 2.3 &lt; 7.7 - Username Enumeration  [EDB-45233]
+- OpenSSH &lt; 7.4 - &#x27;UsePrivilegeSeparation Disabled&#x27; Forwarded Unix Domain Sockets Privilege Escalation  [EDB-40962]
+- OpenSSH &lt; 7.4 - agent Protocol Arbitrary Library Loading  [EDB-40963]
+- OpenSSH &lt; 7.7 - User Enumeration (2)  [EDB-45939]</pre>
+              <p><strong>Remediation.</strong> Patch/upgrade OpenSSH to a fixed version, remove or restrict the exposed service, and validate exploitability in a controlled test.</p>
+              <p class="refs"><a href="https://www.exploit-db.com/exploits/45210">https://www.exploit-db.com/exploits/45210</a> <a href="https://www.exploit-db.com/exploits/45233">https://www.exploit-db.com/exploits/45233</a> <a href="https://www.exploit-db.com/exploits/40962">https://www.exploit-db.com/exploits/40962</a> <a href="https://www.exploit-db.com/exploits/40963">https://www.exploit-db.com/exploits/40963</a> <a href="https://www.exploit-db.com/exploits/45939">https://www.exploit-db.com/exploits/45939</a> </p>
+              <p class="raw">Raw evidence: <code>/home/kali/Desktop/tools/Dark_Hunter-APT/logs/raw/20261017-184259_searchsploit_OpenSSH_6.6.1.json</code></p>
+            </div>
+            <div class="finding">
+              <h3>2. <span class="badge" style="background:#c62828">HIGH</span> Public exploits may match &#x27;Apache 2.4.7&#x27; on 45.33.32.156</h3>
+              <table class="meta">
+                <tr><th>Target</th><td><code>45.33.32.156</code></td>
+                    <th>Source</th><td>searchsploit</td></tr>
+                <tr><th>Risk score</th><td>100.0/100</td>
+                    <th>CVSS</th><td>None</td></tr>
+                <tr><th>CVE</th><td colspan=3>CVE-2002-0082, CVE-2008-2938, CVE-2012-1823, CVE-2012-2311, CVE-2012-2336, CVE-2013-2160, CVE-2014-0226, CVE-2015-0252, CVE-2016-0784, CVE-2017-12615, CVE-2017-12617, CVE-2017-9798</td></tr>
+              </table>
+              <p><strong>Description.</strong> 17 Exploit-DB entries matched the detected service banner &#x27;Apache 2.4.7&#x27;. Presence of a public exploit indicates elevated, verifiable risk.</p>
+              <pre class="evidence">- Apache + PHP &lt; 5.3.12 / &lt; 5.4.2 - cgi-bin Remote Code Execution  [EDB-29290]
+- Apache + PHP &lt; 5.3.12 / &lt; 5.4.2 - Remote Code Execution + Scanner  [EDB-29316]
+- Apache 2.4.7 + PHP 7.0.2 - &#x27;openssl_seal()&#x27; Uninitialized Memory Code Execution  [EDB-40142]
+- Apache 2.4.7 mod_status - Scoreboard Handling Race Condition  [EDB-34133]
+- Apache &lt; 2.2.34 / &lt; 2.4.27 - OPTIONS Memory Leak  [EDB-42745]
+- Apache CXF &lt; 2.5.10/2.6.7/2.7.4 - Denial of Service  [EDB-26710]
+- Apache mod_ssl &lt; 2.8.7 OpenSSL - &#x27;OpenFuck.c&#x27; Remote Buffer Overflow  [EDB-21671]
+- Apache mod_ssl &lt; 2.8.7 OpenSSL - &#x27;OpenFuckV2.c&#x27; Remote Buffer Overflow (1)  [EDB-764]
+- Apache mod_ssl &lt; 2.8.7 OpenSSL - &#x27;OpenFuckV2.c&#x27; Remote Buffer Overflow (2)  [EDB-47080]
+- Apache OpenMeetings 1.9.x &lt; 3.1.0 - &#x27;.ZIP&#x27; File Directory Traversal  [EDB-39642]
+- Apache Tomcat &lt; 5.5.17 - Remote Directory Listing  [EDB-2061]
+- Apache Tomcat &lt; 6.0.18 - &#x27;utf8&#x27; Directory Traversal (PoC)  [EDB-6229]
+- Apache Tomcat &lt; 6.0.18 - &#x27;utf8&#x27; Directory Traversal  [EDB-14489]
+- Apache Tomcat &lt; 9.0.1 (Beta) / &lt; 8.5.23 / &lt; 8.0.47 / &lt; 7.0.8 - JSP Upload Bypass / Remote Code Execution (1)  [EDB-42953]
+- Apache Tomcat &lt; 9.0.1 (Beta) / &lt; 8.5.23 / &lt; 8.0.47 / &lt; 7.0.8 - JSP Upload Bypass / Remote Code Execution (2)  [EDB-42966]</pre>
+              <p><strong>Remediation.</strong> Patch/upgrade Apache httpd to a fixed version, remove or restrict the exposed service, and validate exploitability in a controlled test.</p>
+              <p class="refs"><a href="https://www.exploit-db.com/exploits/29290">https://www.exploit-db.com/exploits/29290</a> <a href="https://www.exploit-db.com/exploits/29316">https://www.exploit-db.com/exploits/29316</a> <a href="https://www.exploit-db.com/exploits/40142">https://www.exploit-db.com/exploits/40142</a> <a href="https://www.exploit-db.com/exploits/34133">https://www.exploit-db.com/exploits/34133</a> <a href="https://www.exploit-db.com/exploits/42745">https://www.exploit-db.com/exploits/42745</a> <a href="https://www.exploit-db.com/exploits/26710">https://www.exploit-db.com/exploits/26710</a> <a href="https://www.exploit-db.com/exploits/21671">https://www.exploit-db.com/exploits/21671</a> <a href="https://www.exploit-db.com/exploits/764">https://www.exploit-db.com/exploits/764</a> <a href="https://www.exploit-db.com/exploits/47080">https://www.exploit-db.com/exploits/47080</a> <a href="https://www.exploit-db.com/exploits/39642">https://www.exploit-db.com/exploits/39642</a> <a href="https://www.exploit-db.com/exploits/2061">https://www.exploit-db.com/exploits/2061</a> <a href="https://www.exploit-db.com/exploits/6229">https://www.exploit-db.com/exploits/6229</a> <a href="https://www.exploit-db.com/exploits/14489">https://www.exploit-db.com/exploits/14489</a> <a href="https://www.exploit-db.com/exploits/42953">https://www.exploit-db.com/exploits/42953</a> <a href="https://www.exploit-db.com/exploits/42966">https://www.exploit-db.com/exploits/42966</a> </p>
+              <p class="raw">Raw evidence: <code>/home/kali/Desktop/tools/Dark_Hunter-APT/logs/raw/20261017-184300_searchsploit_Apache_2.4.7.json</code></p>
+            </div>
+            <div class="finding">
+              <h3>3. <span class="badge" style="background:#c62828">HIGH</span> Impact analysis for scanme.nmap.org</h3>
+              <table class="meta">
+                <tr><th>Target</th><td><code>scanme.nmap.org</code></td>
+                    <th>Source</th><td>post-exploit</td></tr>
+                <tr><th>Risk score</th><td>70.0/100</td>
+                    <th>CVSS</th><td>None</td></tr>
+                
+              </table>
+              <p><strong>Description.</strong> If the following high-severity / confirmed exposures were exploited, an attacker could plausibly gain code execution, access sensitive data, or pivot further into the environment. This analysis is derived from earlier phases without performing intrusive actions.</p>
+              <pre class="evidence">- [HIGH] Public exploits may match &#x27;OpenSSH 6.6.1&#x27; on 45.33.32.156 (source: searchsploit)
+- [HIGH] Public exploits may match &#x27;Apache 2.4.7&#x27; on 45.33.32.156 (source: searchsploit)</pre>
+              <p><strong>Remediation.</strong> Remediate the underlying findings; apply network segmentation and least-privilege to limit blast radius of any single compromise.</p>
+              
+              
+            </div>
+            <div class="finding">
+              <h3>4. <span class="badge" style="background:#ef6c00">MEDIUM</span> Candidate exploitation paths identified for 45.33.32.156</h3>
+              <table class="meta">
+                <tr><th>Target</th><td><code>45.33.32.156</code></td>
+                    <th>Source</th><td>metasploit</td></tr>
+                <tr><th>Risk score</th><td>70.0/100</td>
+                    <th>CVSS</th><td>None</td></tr>
+                
+              </table>
+              <p><strong>Description.</strong> 6 Metasploit module(s) may apply to the detected services/CVEs. These are mapped only; none were launched at this tier.</p>
+              <pre class="evidence">- exploit/multi/persistence/ssh_key
+- exploit/windows/local/unquoted_service_path
+- exploit/multi/http/
+- exploit/windows/http/
+- exploit/unix/webapp/wp_phpmailer_host_header
+- exploit/unix/webapp/jquery_file_upload</pre>
+              <p><strong>Remediation.</strong> Treat each mapped module as a concrete, exploitable risk until proven otherwise; patch the underlying service.</p>
+              
+              
+            </div>
+            <div class="finding">
+              <h3>5. <span class="badge" style="background:#ef6c00">MEDIUM</span> Nikto: [600050] Apache/2.4.7 appears to be outdated (current is at least 2.4.68).</h3>
+              <table class="meta">
+                <tr><th>Target</th><td><code>scanme.nmap.org</code></td>
+                    <th>Source</th><td>nikto</td></tr>
+                <tr><th>Risk score</th><td>49.0/100</td>
+                    <th>CVSS</th><td>None</td></tr>
+                
+              </table>
+              <p><strong>Description.</strong> [600050] Apache/2.4.7 appears to be outdated (current is at least 2.4.68).</p>
+              <pre class="evidence">+ [600050] Apache/2.4.7 appears to be outdated (current is at least 2.4.68).</pre>
+              <p><strong>Remediation.</strong> Review the referenced issue; apply vendor guidance, remove default files, and harden server configuration/headers.</p>
+              
+              <p class="raw">Raw evidence: <code>/home/kali/Desktop/tools/Dark_Hunter-APT/logs/raw/20261017-184611_nikto_scanme.nmap.org.txt</code></p>
+            </div>
+            <div class="finding">
+              <h3>6. <span class="badge" style="background:#2e7d32">INFO</span> Exploitation verification completed for 45.33.32.156</h3>
+              <table class="meta">
+                <tr><th>Target</th><td><code>45.33.32.156</code></td>
+                    <th>Source</th><td>metasploit</td></tr>
+                <tr><th>Risk score</th><td>30.0/100</td>
+                    <th>CVSS</th><td>None</td></tr>
+                
+              </table>
+              <p><strong>Description.</strong> Ran non-destructive `check`/version modules against candidate paths; no module positively confirmed exploitability at this tier.</p>
+              <pre class="evidence">itability. Could not determine WordPress version
+[1m[34m[*][0m 45.33.32.156:80 - Cannot reliably check exploitability. Could not determine WordPress version
+resource (/tmp/tmpxnmhszvw.rc)&gt; back
+resource (/tmp/tmpxnmhszvw.rc)&gt; back
+[0m[0mresource (/tmp/tmpxnmhszvw.rc)&gt; use exploit/unix/webapp/jquery_file_upload
+resource (/tmp/tmpxnmhszvw.rc)&gt; use exploit/unix/webapp/jquery_file_upload
+[0m[0m[1m[34m[*][0m No payload configured, defaulting to php/meterpreter/reverse_tcp
+[1m[34m[*][0m No payload configured, defaulting to php/meterpreter/reverse_tcp
+resource (/tmp/tmpxnmhszvw.rc)&gt; set RHOSTS 45.33.32.156
+resource (/tmp/tmpxnmhszvw.rc)&gt; set RHOSTS 45.33.32.156
+[0m[0mRHOSTS =&gt; 45.33.32.156
+RHOSTS =&gt; 45.33.32.156
+resource (/tmp/tmpxnmhszvw.rc)&gt; check
+resource (/tmp/tmpxnmhszvw.rc)&gt; check
+[0m[0m[1m[34m[*][0m 45.33.32.156:80 - Cannot reliably check exploitability. Could not determine the target status
+[1m[34m[*][0m 45.33.32.156:80 - Cannot reliably check exploitability. Could not determine the target status
+resource (/tmp/tmpxnmhszvw.rc)&gt; back
+resource (/tmp/tmpxnmhszvw.rc)&gt; back
+[0m[0mresource (/tmp/tmpxnmhszvw.rc)&gt; exit
+resource (/tmp/tmpxnmhszvw.rc)&gt; exit
+[0m[0m</pre>
+              
+              
+              <p class="raw">Raw evidence: <code>/home/kali/Desktop/tools/Dark_Hunter-APT/logs/raw/20261017-184727_msf_verify_45.33.32.156.txt</code></p>
+            </div>
+            <div class="finding">
+              <h3>7. <span class="badge" style="background:#f9a825">LOW</span> Nikto: [013587] /: Suggested security header missing: referrer-policy. See: https://dev</h3>
+              <table class="meta">
+                <tr><th>Target</th><td><code>scanme.nmap.org</code></td>
+                    <th>Source</th><td>nikto</td></tr>
+                <tr><th>Risk score</th><td>24.0/100</td>
+                    <th>CVSS</th><td>None</td></tr>
+                
+              </table>
+              <p><strong>Description.</strong> [013587] /: Suggested security header missing: referrer-policy. See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Referrer-Policy</p>
+              <pre class="evidence">+ [013587] /: Suggested security header missing: referrer-policy. See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Referrer-Policy</pre>
+              <p><strong>Remediation.</strong> Review the referenced issue; apply vendor guidance, remove default files, and harden server configuration/headers.</p>
+              
+              <p class="raw">Raw evidence: <code>/home/kali/Desktop/tools/Dark_Hunter-APT/logs/raw/20261017-184611_nikto_scanme.nmap.org.txt</code></p>
+            </div>
+            <div class="finding">
+              <h3>8. <span class="badge" style="background:#f9a825">LOW</span> Nikto: [013587] /: Suggested security header missing: content-security-policy. See: htt</h3>
+              <table class="meta">
+                <tr><th>Target</th><td><code>scanme.nmap.org</code></td>
+                    <th>Source</th><td>nikto</td></tr>
+                <tr><th>Risk score</th><td>24.0/100</td>
+                    <th>CVSS</th><td>None</td></tr>
+                
+              </table>
+              <p><strong>Description.</strong> [013587] /: Suggested security header missing: content-security-policy. See: https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP</p>
+              <pre class="evidence">+ [013587] /: Suggested security header missing: content-security-policy. See: https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP</pre>
+              <p><strong>Remediation.</strong> Review the referenced issue; apply vendor guidance, remove default files, and harden server configuration/headers.</p>
+              
+              <p class="raw">Raw evidence: <code>/home/kali/Desktop/tools/Dark_Hunter-APT/logs/raw/20261017-184611_nikto_scanme.nmap.org.txt</code></p>
+            </div>
+            <div class="finding">
+              <h3>9. <span class="badge" style="background:#f9a825">LOW</span> Nikto: [013587] /: Suggested security header missing: permissions-policy. See: https://</h3>
+              <table class="meta">
+                <tr><th>Target</th><td><code>scanme.nmap.org</code></td>
+                    <th>Source</th><td>nikto</td></tr>
+                <tr><th>Risk score</th><td>24.0/100</td>
+                    <th>CVSS</th><td>None</td></tr>
+                
+              </table>
+              <p><strong>Description.</strong> [013587] /: Suggested security header missing: permissions-policy. See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Permissions-Policy</p>
+              <pre class="evidence">+ [013587] /: Suggested security header missing: permissions-policy. See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Permissions-Policy</pre>
+              <p><strong>Remediation.</strong> Review the referenced issue; apply vendor guidance, remove default files, and harden server configuration/headers.</p>
+              
+              <p class="raw">Raw evidence: <code>/home/kali/Desktop/tools/Dark_Hunter-APT/logs/raw/20261017-184611_nikto_scanme.nmap.org.txt</code></p>
+            </div>
+            <div class="finding">
+              <h3>10. <span class="badge" style="background:#f9a825">LOW</span> Nikto: [013587] /: Suggested security header missing: strict-transport-security. See: h</h3>
+              <table class="meta">
+                <tr><th>Target</th><td><code>scanme.nmap.org</code></td>
+                    <th>Source</th><td>nikto</td></tr>
+                <tr><th>Risk score</th><td>24.0/100</td>
+                    <th>CVSS</th><td>None</td></tr>
+                
+              </table>
+              <p><strong>Description.</strong> [013587] /: Suggested security header missing: strict-transport-security. See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Strict-Transport-Security</p>
+              <pre class="evidence">+ [013587] /: Suggested security header missing: strict-transport-security. See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Strict-Transport-Security</pre>
+              <p><strong>Remediation.</strong> Review the referenced issue; apply vendor guidance, remove default files, and harden server configuration/headers.</p>
+              
+              <p class="raw">Raw evidence: <code>/home/kali/Desktop/tools/Dark_Hunter-APT/logs/raw/20261017-184611_nikto_scanme.nmap.org.txt</code></p>
+            </div>
+            <div class="finding">
+              <h3>11. <span class="badge" style="background:#f9a825">LOW</span> Nikto: [013587] /: Suggested security header missing: x-content-type-options. See: http</h3>
+              <table class="meta">
+                <tr><th>Target</th><td><code>scanme.nmap.org</code></td>
+                    <th>Source</th><td>nikto</td></tr>
+                <tr><th>Risk score</th><td>24.0/100</td>
+                    <th>CVSS</th><td>None</td></tr>
+                
+              </table>
+              <p><strong>Description.</strong> [013587] /: Suggested security header missing: x-content-type-options. See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Content-Type-Options</p>
+              <pre class="evidence">+ [013587] /: Suggested security header missing: x-content-type-options. See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Content-Type-Options</pre>
+              <p><strong>Remediation.</strong> Review the referenced issue; apply vendor guidance, remove default files, and harden server configuration/headers.</p>
+              
+              <p class="raw">Raw evidence: <code>/home/kali/Desktop/tools/Dark_Hunter-APT/logs/raw/20261017-184611_nikto_scanme.nmap.org.txt</code></p>
+            </div>
+            <div class="finding">
+              <h3>12. <span class="badge" style="background:#f9a825">LOW</span> Nikto: [999100] /index: Uncommon header(s) &#x27;tcn&#x27; found, with contents: list.</h3>
+              <table class="meta">
+                <tr><th>Target</th><td><code>scanme.nmap.org</code></td>
+                    <th>Source</th><td>nikto</td></tr>
+                <tr><th>Risk score</th><td>24.0/100</td>
+                    <th>CVSS</th><td>None</td></tr>
+                
+              </table>
+              <p><strong>Description.</strong> [999100] /index: Uncommon header(s) &#x27;tcn&#x27; found, with contents: list.</p>
+              <pre class="evidence">+ [999100] /index: Uncommon header(s) &#x27;tcn&#x27; found, with contents: list.</pre>
+              <p><strong>Remediation.</strong> Review the referenced issue; apply vendor guidance, remove default files, and harden server configuration/headers.</p>
+              
+              <p class="raw">Raw evidence: <code>/home/kali/Desktop/tools/Dark_Hunter-APT/logs/raw/20261017-184611_nikto_scanme.nmap.org.txt</code></p>
+            </div>
+            <div class="finding">
+              <h3>13. <span class="badge" style="background:#f9a825">LOW</span> Nikto: [999965] /index: Apache mod_negotiation is enabled with MultiViews, which allows</h3>
+              <table class="meta">
+                <tr><th>Target</th><td><code>scanme.nmap.org</code></td>
+                    <th>Source</th><td>nikto</td></tr>
+                <tr><th>Risk score</th><td>24.0/100</td>
+                    <th>CVSS</th><td>None</td></tr>
+                
+              </table>
+              <p><strong>Description.</strong> [999965] /index: Apache mod_negotiation is enabled with MultiViews, which allows attackers to easily brute force file names. The following alternatives for &#x27;index&#x27; were found: index.html. See: https://exchange.xforce.ibmcloud.com/vulnerabilities/8275</p>
+              <pre class="evidence">+ [999965] /index: Apache mod_negotiation is enabled with MultiViews, which allows attackers to easily brute force file names. The following alternatives for &#x27;index&#x27; were found: index.html. See: https://exchange.xforce.ibmcloud.com/vulnerabilities/8275</pre>
+              <p><strong>Remediation.</strong> Review the referenced issue; apply vendor guidance, remove default files, and harden server configuration/headers.</p>
+              
+              <p class="raw">Raw evidence: <code>/home/kali/Desktop/tools/Dark_Hunter-APT/logs/raw/20261017-184611_nikto_scanme.nmap.org.txt</code></p>
+            </div>
+            <div class="finding">
+              <h3>14. <span class="badge" style="background:#2e7d32">INFO</span> Nikto: Platform:           Unknown</h3>
+              <table class="meta">
+                <tr><th>Target</th><td><code>scanme.nmap.org</code></td>
+                    <th>Source</th><td>nikto</td></tr>
+                <tr><th>Risk score</th><td>9.0/100</td>
+                    <th>CVSS</th><td>None</td></tr>
+                
+              </table>
+              <p><strong>Description.</strong> Platform:           Unknown</p>
+              <pre class="evidence">+ Platform:           Unknown</pre>
+              <p><strong>Remediation.</strong> Review the referenced issue; apply vendor guidance, remove default files, and harden server configuration/headers.</p>
+              
+              <p class="raw">Raw evidence: <code>/home/kali/Desktop/tools/Dark_Hunter-APT/logs/raw/20261017-184611_nikto_scanme.nmap.org.txt</code></p>
+            </div>
+            <div class="finding">
+              <h3>15. <span class="badge" style="background:#2e7d32">INFO</span> Nikto: Multiple IPs found: 45.33.32.156, 2600:3c01::f03c:91ff:fe18:bb2f</h3>
+              <table class="meta">
+                <tr><th>Target</th><td><code>scanme.nmap.org</code></td>
+                    <th>Source</th><td>nikto</td></tr>
+                <tr><th>Risk score</th><td>9.0/100</td>
+                    <th>CVSS</th><td>None</td></tr>
+                
+              </table>
+              <p><strong>Description.</strong> Multiple IPs found: 45.33.32.156, 2600:3c01::f03c:91ff:fe18:bb2f</p>
+              <pre class="evidence">+ Multiple IPs found: 45.33.32.156, 2600:3c01::f03c:91ff:fe18:bb2f</pre>
+              <p><strong>Remediation.</strong> Review the referenced issue; apply vendor guidance, remove default files, and harden server configuration/headers.</p>
+              
+              <p class="raw">Raw evidence: <code>/home/kali/Desktop/tools/Dark_Hunter-APT/logs/raw/20261017-184611_nikto_scanme.nmap.org.txt</code></p>
+            </div>
+            <div class="finding">
+              <h3>16. <span class="badge" style="background:#2e7d32">INFO</span> Nikto: No CGI Directories found (use &#x27;-C all&#x27; to force check all possible dirs). CGI te</h3>
+              <table class="meta">
+                <tr><th>Target</th><td><code>scanme.nmap.org</code></td>
+                    <th>Source</th><td>nikto</td></tr>
+                <tr><th>Risk score</th><td>9.0/100</td>
+                    <th>CVSS</th><td>None</td></tr>
+                
+              </table>
+              <p><strong>Description.</strong> No CGI Directories found (use &#x27;-C all&#x27; to force check all possible dirs). CGI tests skipped.</p>
+              <pre class="evidence">+ No CGI Directories found (use &#x27;-C all&#x27; to force check all possible dirs). CGI tests skipped.</pre>
+              <p><strong>Remediation.</strong> Review the referenced issue; apply vendor guidance, remove default files, and harden server configuration/headers.</p>
+              
+              <p class="raw">Raw evidence: <code>/home/kali/Desktop/tools/Dark_Hunter-APT/logs/raw/20261017-184611_nikto_scanme.nmap.org.txt</code></p>
+            </div>
+            <div class="finding">
+              <h3>17. <span class="badge" style="background:#2e7d32">INFO</span> Nikto: [999990] OPTIONS: Allowed HTTP Methods: GET, HEAD, POST, OPTIONS .</h3>
+              <table class="meta">
+                <tr><th>Target</th><td><code>scanme.nmap.org</code></td>
+                    <th>Source</th><td>nikto</td></tr>
+                <tr><th>Risk score</th><td>9.0/100</td>
+                    <th>CVSS</th><td>None</td></tr>
+                
+              </table>
+              <p><strong>Description.</strong> [999990] OPTIONS: Allowed HTTP Methods: GET, HEAD, POST, OPTIONS .</p>
+              <pre class="evidence">+ [999990] OPTIONS: Allowed HTTP Methods: GET, HEAD, POST, OPTIONS .</pre>
+              <p><strong>Remediation.</strong> Review the referenced issue; apply vendor guidance, remove default files, and harden server configuration/headers.</p>
+              
+              <p class="raw">Raw evidence: <code>/home/kali/Desktop/tools/Dark_Hunter-APT/logs/raw/20261017-184611_nikto_scanme.nmap.org.txt</code></p>
+            </div>
+            <div class="finding">
+              <h3>18. <span class="badge" style="background:#2e7d32">INFO</span> Nikto: Scan terminated: 0 errors and 9 items reported on the remote host</h3>
+              <table class="meta">
+                <tr><th>Target</th><td><code>scanme.nmap.org</code></td>
+                    <th>Source</th><td>nikto</td></tr>
+                <tr><th>Risk score</th><td>9.0/100</td>
+                    <th>CVSS</th><td>None</td></tr>
+                
+              </table>
+              <p><strong>Description.</strong> Scan terminated: 0 errors and 9 items reported on the remote host</p>
+              <pre class="evidence">+ Scan terminated: 0 errors and 9 items reported on the remote host</pre>
+              <p><strong>Remediation.</strong> Review the referenced issue; apply vendor guidance, remove default files, and harden server configuration/headers.</p>
+              
+              <p class="raw">Raw evidence: <code>/home/kali/Desktop/tools/Dark_Hunter-APT/logs/raw/20261017-184611_nikto_scanme.nmap.org.txt</code></p>
+            </div>
+            <div class="finding">
+              <h3>19. <span class="badge" style="background:#2e7d32">INFO</span> Nikto: 1 host(s) tested</h3>
+              <table class="meta">
+                <tr><th>Target</th><td><code>scanme.nmap.org</code></td>
+                    <th>Source</th><td>nikto</td></tr>
+                <tr><th>Risk score</th><td>9.0/100</td>
+                    <th>CVSS</th><td>None</td></tr>
+                
+              </table>
+              <p><strong>Description.</strong> 1 host(s) tested</p>
+              <pre class="evidence">+ 1 host(s) tested</pre>
+              <p><strong>Remediation.</strong> Review the referenced issue; apply vendor guidance, remove default files, and harden server configuration/headers.</p>
+              
+              <p class="raw">Raw evidence: <code>/home/kali/Desktop/tools/Dark_Hunter-APT/logs/raw/20261017-184611_nikto_scanme.nmap.org.txt</code></p>
+            </div>
+            <div class="finding">
+              <h3>20. <span class="badge" style="background:#2e7d32">INFO</span> Content discovery completed: no extra resources on scanme.nmap.org</h3>
+              <table class="meta">
+                <tr><th>Target</th><td><code>scanme.nmap.org</code></td>
+                    <th>Source</th><td>wfuzz</td></tr>
+                <tr><th>Risk score</th><td>8.0/100</td>
+                    <th>CVSS</th><td>None</td></tr>
+                
+              </table>
+              <p><strong>Description.</strong> Wfuzz did not discover resources outside the hidden response codes.</p>
+              <pre class="evidence"> [0m
+
+
+[0K[1A
+[0K000001476:[0m   [31m404     [0m   9 L   [0m   32 W    [0m   288 Ch   [0m   &quot;erraddsave&quot;   [0m
+
+
+[0K[1A
+[0K000001477:[0m   [31m404     [0m   9 L   [0m   32 W    [0m   284 Ch   [0m   &quot;errata&quot;       [0m
+
+
+[0K[1A
+[0K000001475:[0m   [31m404     [0m   9 L   [0m   32 W    [0m   281 Ch   [0m   &quot;err&quot;          [0m
+
+
+[0K[1A
+[0K000001469:[0m   [31m404     [0m   9 L   [0m   32 W    [0m   285 Ch   [0m   &quot;environ&quot;      [0m
+
+
+[0K[1A
+[0K000001471:[0m   [31m404     [0m   9 L   [0m   32 W    [0m   280 Ch   [0m   &quot;ep&quot;           [0m
+
+
+[0K[1A
+[0K000001472:[0m   [31m404     [0m   9 L   [0m   32 W    [0m   287 Ch   [0m   &quot;eproducts&quot;    [0m
+
+
+[0K[1A
+[0K
+
+Total time: 0
+Processed Requests: 1500
+Filtered Requests: 1495
+Requests/sec.: 0
+
+</pre>
+              
+              
+              <p class="raw">Raw evidence: <code>/home/kali/Desktop/tools/Dark_Hunter-APT/logs/raw/20261017-184713_wfuzz_scanme.nmap.org.txt</code></p>
+            </div>
+            <div class="finding">
+              <h3>21. <span class="badge" style="background:#2e7d32">INFO</span> Open service: ssh on 45.33.32.156:22/tcp</h3>
+              <table class="meta">
+                <tr><th>Target</th><td><code>45.33.32.156</code></td>
+                    <th>Source</th><td>nmap</td></tr>
+                <tr><th>Risk score</th><td>7.0/100</td>
+                    <th>CVSS</th><td>None</td></tr>
+                
+              </table>
+              <p><strong>Description.</strong> Service &#x27;ssh&#x27; — OpenSSH 6.6.1p1 Ubuntu 2ubuntu2.13</p>
+              <pre class="evidence">45.33.32.156:22/tcp open  ssh OpenSSH 6.6.1p1 Ubuntu 2ubuntu2.13</pre>
+              <p><strong>Remediation.</strong> Confirm the service is required and in scope; restrict exposure with firewalling, enforce authentication/encryption, and patch to the latest version.</p>
+              
+              <p class="raw">Raw evidence: <code>/home/kali/Desktop/tools/Dark_Hunter-APT/logs/raw/20261017-184258_nmap_scanme.nmap.org.xml</code></p>
+            </div>
+            <div class="finding">
+              <h3>22. <span class="badge" style="background:#2e7d32">INFO</span> Open service: http on 45.33.32.156:80/tcp</h3>
+              <table class="meta">
+                <tr><th>Target</th><td><code>45.33.32.156</code></td>
+                    <th>Source</th><td>nmap</td></tr>
+                <tr><th>Risk score</th><td>7.0/100</td>
+                    <th>CVSS</th><td>None</td></tr>
+                
+              </table>
+              <p><strong>Description.</strong> Service &#x27;http&#x27; — Apache httpd 2.4.7</p>
+              <pre class="evidence">45.33.32.156:80/tcp open  http Apache httpd 2.4.7</pre>
+              <p><strong>Remediation.</strong> Confirm the service is required and in scope; restrict exposure with firewalling, enforce authentication/encryption, and patch to the latest version.</p>
+              
+              <p class="raw">Raw evidence: <code>/home/kali/Desktop/tools/Dark_Hunter-APT/logs/raw/20261017-184258_nmap_scanme.nmap.org.xml</code></p>
+            </div>
+            <div class="finding">
+              <h3>23. <span class="badge" style="background:#2e7d32">INFO</span> Open service: nping-echo on 45.33.32.156:9929/tcp</h3>
+              <table class="meta">
+                <tr><th>Target</th><td><code>45.33.32.156</code></td>
+                    <th>Source</th><td>nmap</td></tr>
+                <tr><th>Risk score</th><td>7.0/100</td>
+                    <th>CVSS</th><td>None</td></tr>
+                
+              </table>
+              <p><strong>Description.</strong> Service &#x27;nping-echo&#x27; — Nping echo</p>
+              <pre class="evidence">45.33.32.156:9929/tcp open  nping-echo Nping echo</pre>
+              <p><strong>Remediation.</strong> Confirm the service is required and in scope; restrict exposure with firewalling, enforce authentication/encryption, and patch to the latest version.</p>
+              
+              <p class="raw">Raw evidence: <code>/home/kali/Desktop/tools/Dark_Hunter-APT/logs/raw/20261017-184258_nmap_scanme.nmap.org.xml</code></p>
+            </div>
+            <div class="finding">
+              <h3>24. <span class="badge" style="background:#2e7d32">INFO</span> Host up: 45.33.32.156 (3 open ports)</h3>
+              <table class="meta">
+                <tr><th>Target</th><td><code>45.33.32.156</code></td>
+                    <th>Source</th><td>nmap</td></tr>
+                <tr><th>Risk score</th><td>7.0/100</td>
+                    <th>CVSS</th><td>None</td></tr>
+                
+              </table>
+              <p><strong>Description.</strong> Live host discovered during network scan.</p>
+              <pre class="evidence">Open ports:
+  22/tcp ssh (OpenSSH 6.6.1p1 Ubuntu 2ubuntu2.13)
+  80/tcp http (Apache httpd 2.4.7)
+  9929/tcp nping-echo (Nping echo)</pre>
+              <p><strong>Remediation.</strong> Review exposed services against the asset&#x27;s intended role.</p>
+              
+              <p class="raw">Raw evidence: <code>/home/kali/Desktop/tools/Dark_Hunter-APT/logs/raw/20261017-184258_nmap_scanme.nmap.org.xml</code></p>
+            </div>
+            <div class="finding">
+              <h3>25. <span class="badge" style="background:#2e7d32">INFO</span> Web technology fingerprint: scanme.nmap.org</h3>
+              <table class="meta">
+                <tr><th>Target</th><td><code>scanme.nmap.org</code></td>
+                    <th>Source</th><td>whatweb</td></tr>
+                <tr><th>Risk score</th><td>5.0/100</td>
+                    <th>CVSS</th><td>None</td></tr>
+                
+              </table>
+              <p><strong>Description.</strong> Technology stack identified by WhatWeb. Exposed version strings can aid an attacker in matching known exploits.</p>
+              <pre class="evidence">http://scanme.nmap.org [200 OK] Apache[2.4.7], Country[RESERVED][ZZ], Google-Analytics[Universal] [UA-11009417-1], HTML5, HTTPServer[Ubuntu Linux][Apache/2.4.7 (Ubuntu)], IP[45.33.32.156], Script, Title[Go ahead and ScanMe!]</pre>
+              <p><strong>Remediation.</strong> Suppress unnecessary version banners (Server/X-Powered-By headers) and keep identified components patched.</p>
+              
+              <p class="raw">Raw evidence: <code>/home/kali/Desktop/tools/Dark_Hunter-APT/logs/raw/20261017-184306_whatweb_scanme.nmap.org.txt</code></p>
+            </div>
+
+ <footer>Generated by Dark_Hunter-APT v1.0.0 — Authorized Security Assessment.<br>
+   This document contains sensitive security information. Handle per your data-classification policy.</footer>
+</div></body></html>

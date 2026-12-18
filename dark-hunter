@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+cd "/home/kali/Desktop/tools/Dark_Hunter-APT"
+source .venv/bin/activate
+exec python dark_hunter.py "$@"

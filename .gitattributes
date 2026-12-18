@@ -1,0 +1,14 @@
+# Dark_Hunter-APT runs on Linux (Kali / Debian / Ubuntu): keep text files LF
+# on checkout everywhere, so the shell scripts work even if the repo is cloned
+# on Windows first and copied across.
+* text=auto eol=lf
+*.sh        text eol=lf
+dark-hunter text eol=lf
+*.py        text eol=lf
+
+# Binary assets — never touch line endings or diff them as text
+*.pdf  binary
+*.pptx binary
+*.png  binary
+*.jpg  binary
+*.zip  binary

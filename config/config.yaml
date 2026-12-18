@@ -1,0 +1,148 @@
+# ============================================================================
+#  Dark_Hunter-APT  —  Main Configuration
+# ----------------------------------------------------------------------------
+#  Every value here can be overridden on the command line.
+#  Paths are relative to the project root unless absolute.
+# ============================================================================
+
+framework:
+  name: "Dark_Hunter-APT"
+  version: "1.0.0"
+  # Operator-facing banner shown at launch.
+  banner: true
+
+# ---------------------------------------------------------------------------
+# Safety — technique-level safety only. The tool takes a URL/IP and runs; the
+# operator is responsible for being authorized to test the target.
+# ---------------------------------------------------------------------------
+safety:
+  # Master switch. When true, only non-destructive techniques are permitted
+  # and every exploit action requires an explicit, interactive confirmation.
+  non_destructive_mode: true
+
+  # nmap scripts / categories that can cause disruption are refused in
+  # non_destructive_mode. (Matched as substrings against the --script value.)
+  dangerous_nmap_scripts:
+    - "dos"
+    - "broadcast"
+    - "brute"              # allowed only when aggressive mode is enabled
+    - "exploit"
+
+  # Metasploit module name fragments that are refused in non_destructive_mode.
+  dangerous_msf_fragments:
+    - "dos/"
+    - "/dos"
+    - "denial_of_service"
+
+  # Default nmap timing template (0=paranoid .. 5=insane). T3 is polite+safe.
+  default_nmap_timing: 3
+
+# ---------------------------------------------------------------------------
+# Authentication & RBAC
+# ---------------------------------------------------------------------------
+auth:
+  users_file: "config/users.json"
+  roles_file: "config/roles.yaml"
+  session_dir: "logs/.sessions"
+
+  password_policy:
+    min_length: 12
+    require_upper: true
+    require_lower: true
+    require_digit: true
+    require_symbol: true
+    # Reject passwords found in this simple weak-list (extend as needed).
+    forbid_common: true
+
+  # PBKDF2-HMAC-SHA256 iterations (stdlib, no compiled deps required).
+  pbkdf2_iterations: 480000
+
+  # Lock an account after this many consecutive failed logins.
+  max_failed_logins: 5
+  lockout_minutes: 15
+
+  # Multi-factor auth = TOTP (RFC 6238) via PyOTP, paired with an authenticator
+  # app. Enrolment (`user enroll-mfa`) shows an otpauth:// QR to scan with Aegis
+  # Authenticator (or Google Authenticator / Authy / FreeOTP); the app then
+  # generates the rotating 6-digit code entered at login. No network or external
+  # account is needed. `issuer` is the label shown in the app.
+  mfa:
+    enabled: true          # allow users to enable MFA; not forced unless role requires
+    issuer: "Dark_Hunter-APT"   # label shown in the authenticator app
+    digits: 6              # code length (standard TOTP = 6)
+    period: 30             # seconds per code (Aegis/Authy default = 30)
+    valid_window: 1        # accept codes ±1 step to tolerate clock drift
+
+  session_ttl_minutes: 60
+
+# ---------------------------------------------------------------------------
+# Logging & Monitoring
+# ---------------------------------------------------------------------------
+logging:
+  audit_dir: "logs/audit"        # JSON-lines, one event per line (tamper-evident)
+  raw_dir: "logs/raw"            # raw tool output (nmap xml, nikto txt, ...)
+  level: "INFO"                  # DEBUG | INFO | WARNING | ERROR
+  # Chain each audit event with a SHA-256 of the previous one (tamper-evidence).
+  hash_chain: true
+
+# ---------------------------------------------------------------------------
+# Tool locations & defaults (auto-detected on PATH if left blank).
+# ---------------------------------------------------------------------------
+tools:
+  nmap:         {bin: "nmap",         enabled: true}
+  nikto:        {bin: "nikto",        enabled: true}
+  whatweb:      {bin: "whatweb",      enabled: true}
+  wfuzz:        {bin: "wfuzz",        enabled: true}
+  searchsploit: {bin: "searchsploit", enabled: true}
+  msfconsole:   {bin: "msfconsole",   enabled: true}
+  zap:          {bin: "zaproxy",      enabled: true, api_port: 8090}
+  # Heavy stack — integrated via API (GMP), started on demand (see docs/).
+  openvas:
+    enabled: true
+    gmp_host: "127.0.0.1"
+    gmp_port: 9390
+    username: "admin"
+    password_env: "DH_GVM_PASS"
+
+# ---------------------------------------------------------------------------
+# External platform integrations (optional; disabled until configured).
+# ---------------------------------------------------------------------------
+integrations:
+  faraday:
+    enabled: false
+    url: "http://127.0.0.1:5985"
+    username: "faraday"
+    password_env: "DH_FARADAY_PASS"
+    workspace: "dark_hunter"
+  thehive:
+    enabled: false
+    url: "http://127.0.0.1:9000"
+    api_key_env: "DH_THEHIVE_KEY"
+  cortex:
+    enabled: false
+    url: "http://127.0.0.1:9001"
+    api_key_env: "DH_CORTEX_KEY"
+  elk:
+    enabled: false
+    url: "http://127.0.0.1:9200"
+    index: "dark-hunter"
+    username: "elastic"
+    password_env: "DH_ELK_PASS"
+
+# ---------------------------------------------------------------------------
+# Reporting
+# ---------------------------------------------------------------------------
+reporting:
+  output_dir: "reports"
+  formats: ["html", "md", "json"]   # json is always written for machine use
+  company: "Authorized Security Assessment"
+  logo: ""                          # optional path to a PNG for the HTML header
+
+# ---------------------------------------------------------------------------
+# Machine-learning risk prioritisation (optional plugin).
+# ---------------------------------------------------------------------------
+ml:
+  enabled: true
+  # 'heuristic' needs no extra deps; 'model' uses scikit-learn if installed.
+  mode: "heuristic"
+  model_path: "ml/risk_model.joblib"

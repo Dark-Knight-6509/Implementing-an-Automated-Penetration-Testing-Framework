@@ -1,0 +1,32 @@
+# ---- Python ----
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# ---- Per-install secrets (never commit) ----
+# Note: git treats "#" as a comment only at the START of a line, so each
+# comment sits on its own line above the pattern it describes.
+
+# Account store: password hashes + TOTP MFA seeds. Created on each machine by
+# ./SETUP.sh or ./dark-hunter init — SETUP.sh skips account creation if this
+# file already exists, so shipping one would lock new users out.
+config/users.json
+config/users.json.*
+
+# Login session tokens
+logs/.sessions/
+
+# Trained ML models (rebuilt by ml/train_model.py)
+ml/*.joblib
+
+# ---- editor / OS ----
+.vscode/
+.idea/
+*.swp
+.DS_Store
+
+# logs/ and reports/ ARE committed: they hold the evidence from the sample
+# assessment of scanme.nmap.org shown in the README. New runs add new files
+# there; delete or ignore them locally as you see fit.

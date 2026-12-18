@@ -1,0 +1,77 @@
+# ============================================================================
+#  Dark_Hunter-APT  —  Role-Based Access Control (RBAC) definitions
+# ----------------------------------------------------------------------------
+#  A role is a named set of permissions. Users (config/users.json) reference
+#  one or more roles. Permissions are checked by core/auth.py before any
+#  privileged action. "*" grants all permissions (use sparingly).
+# ============================================================================
+
+permissions:
+  # --- discovery / assessment -------------------------------------------
+  - scan.network          # host discovery, port/service enumeration (nmap)
+  - scan.web              # web scanning (nikto, whatweb, zap passive)
+  - scan.vuln             # vulnerability assessment (openvas, searchsploit)
+  - scan.fuzz             # active web fuzzing (wfuzz, zap active)
+  # --- exploitation -----------------------------------------------------
+  - exploit.run           # controlled exploitation (metasploit)
+  - exploit.aggressive    # enable brute/active-exploit modules (gated)
+  - postexploit.run       # post-exploitation enumeration
+  # --- platform ---------------------------------------------------------
+  - report.generate       # build reports
+  - report.view           # read existing reports
+  - integration.push      # push findings to Faraday/TheHive/Cortex/ELK
+  - logs.view             # read audit logs
+  - users.manage          # create/disable users, reset passwords, assign roles
+
+roles:
+  admin:
+    description: "Full control. Platform administration and all testing actions."
+    permissions: ["*"]
+    require_mfa: true
+
+  lead_pentester:
+    description: "Senior tester. Can run everything including gated exploitation."
+    permissions:
+      - scan.network
+      - scan.web
+      - scan.vuln
+      - scan.fuzz
+      - exploit.run
+      - exploit.aggressive
+      - postexploit.run
+      - report.generate
+      - report.view
+      - integration.push
+      - logs.view
+    require_mfa: true
+
+  pentester:
+    description: "Standard tester. Scanning + controlled, non-destructive exploitation."
+    permissions:
+      - scan.network
+      - scan.web
+      - scan.vuln
+      - scan.fuzz
+      - exploit.run
+      - report.generate
+      - report.view
+      - integration.push
+    require_mfa: false
+
+  analyst:
+    description: "Assessment only. Scans and reports, no exploitation."
+    permissions:
+      - scan.network
+      - scan.web
+      - scan.vuln
+      - report.generate
+      - report.view
+      - integration.push
+    require_mfa: false
+
+  auditor:
+    description: "Read-only oversight. Reports and audit logs, no testing."
+    permissions:
+      - report.view
+      - logs.view
+    require_mfa: false

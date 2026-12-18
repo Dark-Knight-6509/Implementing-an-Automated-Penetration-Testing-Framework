@@ -1,0 +1,31 @@
+$ nikto -h http://scanme.nmap.org -ask no -nointeractive -maxtime 180s
+
+----- STDOUT -----
+- Nikto v2.6.1
+---------------------------------------------------------------------------
++ Target IP:          45.33.32.156
++ Target Hostname:    scanme.nmap.org
++ Target Port:        80
++ Platform:           Unknown
++ Start Time:         2026-10-18 00:13:09 (GMT5.5)
+---------------------------------------------------------------------------
++ Server: Apache/2.4.7 (Ubuntu)
++ Multiple IPs found: 45.33.32.156, 2600:3c01::f03c:91ff:fe18:bb2f
++ No CGI Directories found (use '-C all' to force check all possible dirs). CGI tests skipped.
++ [999990] OPTIONS: Allowed HTTP Methods: GET, HEAD, POST, OPTIONS .
++ [013587] /: Suggested security header missing: referrer-policy. See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Referrer-Policy
++ [013587] /: Suggested security header missing: content-security-policy. See: https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP
++ [013587] /: Suggested security header missing: permissions-policy. See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Permissions-Policy
++ [013587] /: Suggested security header missing: strict-transport-security. See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Strict-Transport-Security
++ [013587] /: Suggested security header missing: x-content-type-options. See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/X-Content-Type-Options
++ [600050] Apache/2.4.7 appears to be outdated (current is at least 2.4.68).
++ [999100] /index: Uncommon header(s) 'tcn' found, with contents: list.
++ [999965] /index: Apache mod_negotiation is enabled with MultiViews, which allows attackers to easily brute force file names. The following alternatives for 'index' were found: index.html. See: https://exchange.xforce.ibmcloud.com/vulnerabilities/8275
++ Scan terminated: 0 errors and 9 items reported on the remote host
++ End Time:           2026-10-18 00:16:11 (GMT5.5) (182 seconds)
+---------------------------------------------------------------------------
++ 1 host(s) tested
+
+----- STDERR -----
++ ERROR: Host maximum execution time of 180 seconds reached
+
